@@ -30,12 +30,11 @@ class CatalogController extends Controller
         ]);
     }
 
-    public function show(Product $product)
+    // DEMANDE 04 : la page reçoit seulement l'identifiant ; le produit est chargé depuis l'API
+    public function show(int $product)
     {
-        abort_unless($product->active, 404);
-
         return Inertia::render('Product', [
-            'product' => $product->toCatalogArray(),
+            'productId' => $product,
         ]);
     }
 }

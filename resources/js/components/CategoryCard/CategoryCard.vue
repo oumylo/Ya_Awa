@@ -1,12 +1,21 @@
 <script setup>
-    const props = defineProps({
-        categorie: Object
-    })
+import { Link } from '@inertiajs/vue3';
+
+const props = defineProps({
+    categorie: {
+        type: Object,
+        required: true,
+    },
+    selected: {
+        type: Boolean,
+        default: false,
+    },
+});
 </script>
 
 <template>
-     <!-- DEMANDE 01 / 03 — À PROGRAMMER : Utiliser les catégories de l’API pour les images, la couleur CSS et le filtre. -->
-      <a class="category" href="categories/cereales.html" 
+     <!-- DEMANDE 01 / 03 : catégories de l’API pour les images, la couleur CSS et le filtre. -->
+      <Link class="category" :class="{ selected }" :aria-current="selected ? 'true' : undefined" :href="`/boutique?categorie=${categorie.id}`"
             :style="{ '--category-color': categorie.color }"
             >
             
@@ -14,5 +23,5 @@
        <span>
         {{ categorie.name }}
        </span>
-      </a>
+      </Link>
 </template>

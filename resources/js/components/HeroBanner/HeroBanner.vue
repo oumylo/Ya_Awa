@@ -1,7 +1,20 @@
 <script setup>
-    const defineProps = ({
-        
-    })
+import { Link } from '@inertiajs/vue3';
+
+const props = defineProps({
+    title: {
+        type: String,
+        default: 'Teranga Market',
+    },
+    slogan: {
+        type: String,
+        default: 'Le marché, autrement.',
+    },
+    logo: {
+        type: String,
+        default: '/assets/logo.svg',
+    },
+});
 </script>
 
 <template>
@@ -10,7 +23,7 @@
       <p class="eyebrow">
        <span>
        </span>
-       Le marché, autrement.
+       {{ slogan }}
       </p>
       <h1>
        Les saveurs du quartier.
@@ -22,13 +35,13 @@
       <p>
        Du riz pour le ceebu jën, du bissap à partager… Retrouvez vos essentiels chez Awa, avec toute la teranga.
       </p>
-      <a class="btn" href="boutique.html">
+      <Link class="btn" href="/boutique">
        Faire mon marché
        <svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20">
         <path d="M5 12h14m-5-5 5 5-5 5">
         </path>
        </svg>
-      </a>
+      </Link>
       <div class="hero-proof">
        <span>
         <svg aria-hidden="true" class="icon" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="15">

@@ -22,11 +22,21 @@ class Product extends Model
     ];
 
     protected $casts = [
-        'price' => 'float',
-        'sale_price' => 'float',
+        'price' => 'integer',
+        'sale_price' => 'integer',
         'active' => 'boolean',
         'featured' => 'boolean',
     ];
+
+    // DEMANDES 05 / 24 : le prix réellement payé (promo si elle est valable)
+    public function effectivePrice(): int
+    {
+        if ($this->sale_price !== null && $this->sale_price > 0 && $this->sale_price < $this->price) {
+            return (int) $this->sale_price;
+        }
+
+        return (int) $this->price;
+    }
 
     public function category(): BelongsTo
     {

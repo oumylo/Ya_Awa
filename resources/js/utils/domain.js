@@ -20,11 +20,9 @@ export function effectivePrice(product) {
     return product.price;
 }
 
+// Affiche un montant comme dans le template : 17 500 FCFA
 export function money(price) {
-    return price.toLocaleString('fr-FR', {
-        style: 'currency',
-        currency: 'XOF',
-    });
+    return `${Math.round(Number(price) || 0).toLocaleString('fr-FR')} FCFA`;
 }
 
 export function stockState(stock) {

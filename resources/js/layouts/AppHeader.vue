@@ -1,68 +1,87 @@
-<script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+<script setup>
+import { Link, usePage } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import CartDrawer from '@/components/CartDrawer/CartDrawer.vue';
+import Icon from '@/components/Icon/Icon.vue';
+import SearchDialog from '@/components/SearchDialog/SearchDialog.vue';
+import { useTheme } from '@/composables/useTheme.js';
+import { useCartStore } from '@/stores/cart.js';
 
+// DEMANDES 01 / 06 / 11 : l'en-tête commun, avec le tiroir panier, la recherche et le thème
+const page = usePage();
+const cart = useCartStore();
+const { isDark, toggleTheme } = useTheme();
+
+const searchOpen = ref(false);
+
+// Le lien actif dépend de l'adresse de la page
+const isMarket = computed(() => page.url === '/' || page.url.startsWith('/boutique') || page.url.startsWith('/produits'));
+const isTracking = computed(() => page.url.startsWith('/suivre') || page.url.startsWith('/suivi'));
+const isAdmin = computed(() => page.url.startsWith('/admin'));
 </script>
 
 <template>
-   <!-- DEMANDE 01 / 06 / 11 — À PROGRAMMER : Extraire AppHeader dans le layout. Remplacer les liens HTML par la navigation Vue Router. -->
     <a class="skip-link" href="#main-content">
-    Aller au contenu
+        Aller au contenu
     </a>
     <div class="topbar">
-    Le marché du quartier, à votre rythme.
-    <span>
-        Castors · Dakar · Démonstration
-    </span>
-  </div>
-     <header class="site-header" data-component="AppHeader">
-   <div class="container header-inner">
-    <a aria-label="Teranga Market — Accueil" class="brand" href="index.html">
-     <img alt="" height="42" src="assets/logo.svg" width="42"/>
-     <span>
-      teranga
-      <b>
-       market.
-      </b>
-     </span>
-    </a>
-    
-    <nav aria-label="Navigation principale">
-     <Link class="is-active" href="/boutique">
-      Le marché
-     </Link>
-     <a href="suivre.html">
-      Suivre ma commande
-     </a>
-     <a href="admin/index.html">
-      Espace Awa
-     </a>
-    </nav>
-    <div class="header-actions">
-     <a aria-label="Aperçu de la recherche" class="icon-button" href="#recherche-apercu">
-      <svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20">
-       <path d="m21 21-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0">
-       </path>
-      </svg>
-     </a>
-     <a aria-label="Voir la variante de thème" class="icon-button" href="exemples/theme-sombre.html">
-      <svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20">
-       <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z">
-       </path>
-      </svg>
-     </a>
-     <a aria-label="Aperçu du panier, 4 unités" class="btn small-btn" href="#panier-apercu">
-      <svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="20">
-       <path d="M6 7h12l2 14H4L6 7Zm3 0V5a3 3 0 0 1 6 0v2">
-       </path>
-      </svg>
-      <span>
-       Mon panier
-      </span>
-      <b class="cart-count">
-       4
-      </b>
-     </a>
+        Le marché du quartier, à votre rythme.
+        <span>
+            Castors · Dakar · Démonstration
+        </span>
     </div>
-   </div>
-  </header>
+    <header class="site-header" data-component="AppHeader">
+        <div class="container header-inner">
+            <Link aria-label="Teranga Market — Accueil" class="brand" href="/">
+                <img alt="" height="42" src="/assets/logo.svg" width="42" />
+                <span>
+                    teranga
+                    <b>market.</b>
+                </span>
+            </Link>
+
+            <nav aria-label="Navigation principale">
+                <Link :class="{ 'is-active router-link-active': isMarket }" href="/boutique">
+                    Le marché
+                </Link>
+                <Link :class="{ 'is-active router-link-active': isTracking }" href="/suivre">
+                    Suivre ma commande
+                </Link>
+                <Link :class="{ 'is-active router-link-active': isAdmin }" href="/admin">
+                    Espace Awa
+                </Link>
+            </nav>
+
+            <div class="header-actions">
+                <button aria-label="Rechercher un produit" class="icon-button" type="button" @click="searchOpen = true">
+                    <Icon name="search" />
+                </button>
+                <button
+                    :aria-label="isDark ? 'Passer au thème clair' : 'Passer au thème sombre'"
+                    class="icon-button"
+                    type="button"
+                    @click="toggleTheme"
+                >
+                    <Icon :name="isDark ? 'sun' : 'moon'" />
+                </button>
+                <button
+                    :aria-label="'Ouvrir mon panier, ' + cart.unitCount + ' unité(s)'"
+                    class="btn small-btn"
+                    type="button"
+                    @click="cart.openDrawer()"
+                >
+                    <Icon name="bag" />
+                    <span>
+                        Mon panier
+                    </span>
+                    <b class="cart-count">
+                        {{ cart.unitCount }}
+                    </b>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <CartDrawer />
+    <SearchDialog :open="searchOpen" @close="searchOpen = false" />
 </template>

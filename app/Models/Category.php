@@ -3,23 +3,24 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
-    protected $filable = [
+    protected $fillable = [
         'name',
         'color',
         'image'
     ];
 
-     public function products(): HasMany
+    public function products(): HasMany
     {
         return $this->hasMany(Product::class);
     }
 
     public function toCatalogArray(){
         return [
+            'id' => $this->id,
             'name' => $this->name,
             'color' => $this->color,
             'image' => $this->image

@@ -6,10 +6,7 @@ const props = defineProps({
     stock: {
         type : Number,
         required: true,
-        validator : p=> Boolean(
-            p.stock > 0 &&
-            Number.isInteger(p.stock)
-        ) 
+        validator: p => Number.isInteger(p) && p >= 0,
     }
 })
 
@@ -29,5 +26,3 @@ const labels = {
         {{ labels[state] }}
     </span>
 </template>
-
-
