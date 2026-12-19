@@ -71,8 +71,8 @@ Les chemins front-end sont dans `resources/js/`.
 Prérequis : PHP 8.3, Composer, Node.js et MySQL.
 
 ```bash
-git clone https://github.com/oumylo/vue_ya_awa.git
-cd vue_ya_awa
+git clone https://github.com/oumylo/Ya_Awa.git
+cd Ya_Awa
 composer install
 npm install
 cp .env.example .env
@@ -121,4 +121,4 @@ L'Espace Awa n'est pas protégé par une connexion, comme dans le sujet. Les don
 
 ## Autrice
 
-**Oumy LO** – [github.com/oumylo](https://github.com/oumylo)# Ya_Awa
+**Oumy LO** – [github.com/oumylo](https://github.com/oumylo)
